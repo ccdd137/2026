@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 2026中考填报志愿参考（黄老师内测版）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .score-structure {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .input-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .input-group:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .input-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .max-score {
+            font-size: 0.85em;
+            color: #888;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .input-detail {
+            font-size: 0.75em;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.2em;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .total-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .total-display .label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .total-display .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            padding: 30px;
+            display: none;
+        }
+
+        .result-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .gradient-1 { background: linear-gradient(135deg, #ff6b6b, #feca57); color: white; }
+        .gradient-2 { background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333; }
+        .gradient-3 { background: linear-gradient(135deg, #d299c2, #fef9d7); color: #333; }
+        .gradient-4 { background: linear-gradient(135deg, #89f7fe, #66a6ff); color: white; }
+        .gradient-5 { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); color: #333; }
+        .gradient-6 { background: linear-gradient(135deg, #d4fc79, #96e6a1); color: #333; }
+        .gradient-min { background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333; }
+        .gradient-none { background: #ccc; color: #666; }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-color.public { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .legend-color.private { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+        .schools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .school-card {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .school-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .school-card.public {
+            border-left: 4px solid #11998e;
+        }
+
+        .school-card.private {
+            border-left: 4px solid #f5576c;
+        }
+
+        .school-card.reachable {
+            border-color: #38ef7d;
+            background: linear-gradient(135deg, #f0fff4 0%, #ffffff 100%);
+        }
+
+        .school-card.challenging {
+            border-color: #feca57;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+        }
+
+        .school-type-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .school-type-badge.public {
+            background: #11998e;
+        }
+
+        .school-type-badge.private {
+            background: #f5576c;
+        }
+
+        .school-name {
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            padding-top: 5px;
+        }
+
+        .school-score {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .school-volunteer {
+            font-size: 0.75em;
+            color: #999;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .analysis-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .analysis-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .share-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #4267B2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #365899;
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            .schools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 2026中考填报志愿参考（黄老师内测版）</h1>
+            <p>输入预估分数，查看2025年录取数据参考！</p>
+            <div class="score-structure">
+                2026年分值：语文120+数学120+英语120+物理100+化学100+历史90+道法90+体育70=810分<br>
+                <small>数据来源：2025年广州中考第三批次录取数据（含公办、民办、中外合作办学项目）</small>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>
+                        语文
+                        <span class="max-score">/120</span>
+                    </label>
+                    <input type="number" id="chinese" max="120" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面分值</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        数学
+                        <span class="max-score">/120</span>
+                    </label>
+                    <input type="number" id="math" max="120" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面分值</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        英语
+                        <span class="max-score">/120</span>
+                    </label>
+                    <input type="number" id="english" max="120" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面90分+听力30分</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        物理
+                        <span class="max-score">/100</span>
+                    </label>
+                    <input type="number" id="physics" max="100" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面90分+实验10分</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        化学
+                        <span class="max-score">/100</span>
+                    </label>
+                    <input type="number" id="chemistry" max="100" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面90分+实验10分</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        历史
+                        <span class="max-score">/90</span>
+                    </label>
+                    <input type="number" id="history" max="90" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">卷面分值</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        道法
+                        <span class="max-score">/90</span>
+                    </label>
+                    <input type="number" id="politics" max="90" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">道德与法治</div>
+                </div>
+                <div class="input-group">
+                    <label>
+                        体育
+                        <span class="max-score">/70</span>
+                    </label>
+                    <input type="number" id="pe" max="70" placeholder="0" oninput="calculateTotal()">
+                    <div class="input-detail">体育与健康</div>
+                </div>
+            </div>
+
+            <div class="total-display">
+                <div class="label">当前预估总分</div>
+                <div class="score" id="totalScore">0</div>
+                <div class="label">满分 810 分</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%">0%</div>
+                </div>
+            </div>
+
+            <button class="btn-calculate" onclick="predictSchools()">
+                🚀 查看我能上哪些学校
+            </button>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <div style="text-align: center;">
+                <div class="gradient-badge" id="gradientBadge">第一梯度</div>
+                <h2 id="gradientTitle">你的分数达到了第一梯度线！</h2>
+                <p id="gradientDesc" style="color: #666; margin-top: 10px;"></p>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color public"></div>
+                    <span>公办高中</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color private"></div>
+                    <span>民办高中</span>
+                </div>
+            </div>
+
+            <div class="analysis-box">
+                <h3>📊 录取分析</h3>
+                <p id="analysisText"></p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🏫 该梯度学校列表（含末位志愿号参考）</h3>
+            <div class="schools-grid" id="schoolsGrid"></div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="share-btn" onclick="shareResult()">
+                    📤 分享我的预测结果
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 学校数据（基于2025年广州中考第三批次录取数据）
+        const schoolData = {
+  "1": [
+    {
+      "name": "华附",
+      "fullName": "华南师范大学附属中学（石牌校区）",
+      "score": 740,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "黄广附属学校",
+      "fullName": "广州市黄广附属学校（公费班）",
+      "score": 737,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "广大附中",
+      "fullName": "广州大学附属中学",
+      "score": 732,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学（白云校区）",
+      "score": 729,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "华附",
+      "fullName": "华南师范大学附属中学（知识城校区）",
+      "score": 727,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学（荔湾校区）",
+      "score": 727,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "二中",
+      "fullName": "广州市第二中学",
+      "score": 724,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "执信",
+      "fullName": "广州市执信中学（执信路校区）",
+      "score": 723,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "执信",
+      "fullName": "广州市执信中学（天河校区）",
+      "score": 720,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广雅",
+      "fullName": "广东广雅中学（荔湾校区）",
+      "score": 719,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广雅",
+      "fullName": "广东广雅中学（花都校区）",
+      "score": 718,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "铁一",
+      "fullName": "广州市铁一中学（越秀校区）",
+      "score": 717,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "天外",
+      "fullName": "广州市天河外国语学校（珠江新城校区）",
+      "score": 714,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "六中",
+      "fullName": "广州市第六中学（海珠校区）",
+      "score": 712,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "五中",
+      "fullName": "广州市第五中学（校本部）",
+      "score": 711,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "铁一",
+      "fullName": "广州市铁一中学（番禺校区）",
+      "score": 708,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "铁一",
+      "fullName": "广州市铁一中学（白云校区）",
+      "score": 707,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "十六中",
+      "fullName": "广州市第十六中学（校本部）",
+      "score": 707,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "天外",
+      "fullName": "广州市天河外国语学校（智慧城校区）",
+      "score": 707,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "培英",
+      "fullName": "广州市培英中学（白云新城校区）",
+      "score": 707,
+      "type": "公办",
+      "志愿号": 2
+    }
+  ],
+  "2": [
+    {
+      "name": "玉岩",
+      "fullName": "广州市玉岩中学",
+      "score": 705,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "仲元",
+      "fullName": "广东仲元中学",
+      "score": 702,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广外",
+      "fullName": "广州外国语学校",
+      "score": 700,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "天省实验学校",
+      "fullName": "广州天省实验学校（公费班）",
+      "score": 699,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "清湾",
+      "fullName": "清华附中湾区学校",
+      "score": 698,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "86中",
+      "fullName": "广州市第八十六中学",
+      "score": 697,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广中",
+      "fullName": "广州中学",
+      "score": 693,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "真光",
+      "fullName": "广州市真光中学（校本部）",
+      "score": 689,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "培正",
+      "fullName": "广州市培正中学",
+      "score": 689,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "源雅学校",
+      "fullName": "广州市源雅学校（公费班）",
+      "score": 683,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "广大附中",
+      "fullName": "广州大学附属中学南沙实验学校",
+      "score": 682,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "华万高中",
+      "fullName": "广州市华万高中有限公司（公费班）",
+      "score": 679,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "理工实验学校",
+      "fullName": "广州理工实验学校（公费班）",
+      "score": 679,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "六中",
+      "fullName": "广州市第六中学（从化校区）",
+      "score": 677,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "南武",
+      "fullName": "广州市南武中学（校本部）",
+      "score": 673,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广实",
+      "fullName": "广州实验中学",
+      "score": 672,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "五中",
+      "fullName": "广州市第五中学（金碧校区）",
+      "score": 670,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "天健学校",
+      "fullName": "广州市天健学校（公费班）",
+      "score": 670,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "星执学校",
+      "fullName": "广州市星执学校（公费班）",
+      "score": 670,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "华商外语实验",
+      "fullName": "广州市华商外语实验高级中学有限公司（公费班）",
+      "score": 669,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "七中",
+      "fullName": "广州市第七中学（校本部）",
+      "score": 668,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "秀全",
+      "fullName": "广州市花都区秀全中学",
+      "score": 668,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "广外",
+      "fullName": "广州外国语学校（中外合作办学项目）（AP课程）",
+      "score": 668,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "六中",
+      "fullName": "广州市第六中学（花都校区）",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "协和",
+      "fullName": "广州协和学校",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "真光",
+      "fullName": "广州市真光中学（广钢校区）",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "海实",
+      "fullName": "广州市海珠外国语实验中学（校本部）",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "113中",
+      "fullName": "广州市第一一三中学",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "培英",
+      "fullName": "广州市培英中学（鹤洞校区）",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "65中",
+      "fullName": "广州市第六十五中学（江高校区）",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "北师实验",
+      "fullName": "北京师范大学广州实验学校",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "苏元",
+      "fullName": "广州市黄埔区苏元学校",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "番中",
+      "fullName": "广东番禺中学",
+      "score": 667,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "海华高级中学",
+      "fullName": "广州市海华高级中学（公费班）",
+      "score": 667,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "庆丰实验学校",
+      "fullName": "广州市庆丰实验学校（公费班）",
+      "score": 667,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "华文高级中学",
+      "fullName": "广州市华文高级中学（公费班）",
+      "score": 667,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "龙涛外国语学",
+      "fullName": "广州龙涛外国语学校（公费班）",
+      "score": 667,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "黄广中学",
+      "fullName": "广州市黄广中学",
+      "score": 667,
+      "type": "民办",
+      "志愿号": 2
+    }
+  ],
+  "3": [
+    {
+      "name": "十六中",
+      "fullName": "广州市第十六中学（水荫校区）",
+      "score": 666,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "天中",
+      "fullName": "广州市天河中学",
+      "score": 666,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "增中",
+      "fullName": "广州市增城区增城中学",
+      "score": 665,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "三中",
+      "fullName": "广州市第三中学",
+      "score": 663,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "二中",
+      "fullName": "广州市第二中学南沙天元学校",
+      "score": 663,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "明珠高级中学",
+      "fullName": "广州市明珠高级中学有限公司（公费班）",
+      "score": 661,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "广附加城",
+      "fullName": "广大附中增城实验中学",
+      "score": 660,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "97中",
+      "fullName": "广州市第九十七中学（校本部）",
+      "score": 659,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "南外实验学校",
+      "fullName": "广州市南外实验学校（公费班）",
+      "score": 657,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "开元",
+      "fullName": "广州市黄埔区开元学校",
+      "score": 652,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "象贤",
+      "fullName": "广州市番禺区象贤中学",
+      "score": 651,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "华附南沙",
+      "fullName": "华南师范大学附属南沙中学",
+      "score": 651,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "珠江高级中学",
+      "fullName": "广州市珠江高级中学（公费班）",
+      "score": 648,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "天省实验学校",
+      "fullName": "广州天省实验学校",
+      "score": 648,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "邝中",
+      "fullName": "广州市花都区邝维煜纪念中学（校本部）",
+      "score": 646,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "科中",
+      "fullName": "广州科学城中学",
+      "score": 645,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "89中",
+      "fullName": "广州市第八十九中学",
+      "score": 639,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "南方学院番禺",
+      "fullName": "广州南方学院番禺附属中学（公费班）",
+      "score": 637,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "英豪学校",
+      "fullName": "广州英豪学校（公费班）",
+      "score": 636,
+      "type": "民办",
+      "志愿号": 6
+    },
+    {
+      "name": "广外",
+      "fullName": "广州外国语学校（中外合作办学项目）（A-Level课程）",
+      "score": 636,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "大同",
+      "fullName": "广州大同中学",
+      "score": 635,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "华美英语实验",
+      "fullName": "广州市华美英语实验学校（公费班）",
+      "score": 634,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "真光",
+      "fullName": "广州市真光中学（汾水校区）",
+      "score": 631,
+      "type": "公办",
+      "志愿号": 5
+    },
+    {
+      "name": "65中",
+      "fullName": "广州市第六十五中学（同德校区）",
+      "score": 631,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "七中",
+      "fullName": "广州市第七中学（桂花校区）",
+      "score": 629,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "香江中学",
+      "fullName": "广州市香江中学（公费班）",
+      "score": 629,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "一中",
+      "fullName": "广州市第一中学",
+      "score": 628,
+      "type": "公办",
+      "志愿号": 5
+    },
+    {
+      "name": "育才",
+      "fullName": "广州市育才中学",
+      "score": 628,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "为明学校",
+      "fullName": "广州市为明学校（公费班）",
+      "score": 628,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "培才高级中学",
+      "fullName": "广州市培才高级中学（公费班）",
+      "score": 628,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "华侨",
+      "fullName": "广东华侨中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "四中",
+      "fullName": "广州市第四中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学越秀学校",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "南武",
+      "fullName": "广州市南武中学（岭南画派纪念校区）",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 5
+    },
+    {
+      "name": "75中",
+      "fullName": "广州市第七十五中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 5
+    },
+    {
+      "name": "奥林匹克",
+      "fullName": "广州奥林匹克中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "65中",
+      "fullName": "广州市第六十五中学（江府校区）",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "白云",
+      "fullName": "广州市白云中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 6
+    },
+    {
+      "name": "广外实验",
+      "fullName": "广东外语外贸大学实验中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "番禺实验",
+      "fullName": "广州市番禺区实验中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "邝中",
+      "fullName": "广州市花都区邝维煜纪念中学（雅正校区）",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "南沙一中",
+      "fullName": "广州市南沙第一中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "郑中钧",
+      "fullName": "广州市增城区郑中钧中学",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "应元",
+      "fullName": "广州市增城区应元学校",
+      "score": 627,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "思源学校",
+      "fullName": "广州思源学校（公费班）",
+      "score": 627,
+      "type": "民办",
+      "志愿号": 6
+    },
+    {
+      "name": "明贤实验高级",
+      "fullName": "广州市明贤实验高级中学有限公司（公费班）",
+      "score": 627,
+      "type": "民办",
+      "志愿号": 6
+    },
+    {
+      "name": "华汇高级中学",
+      "fullName": "广州市华汇高级中学有限公司（公费班）",
+      "score": 627,
+      "type": "民办",
+      "志愿号": 3
+    }
+  ],
+  "4": [
+    {
+      "name": "海实",
+      "fullName": "广州市海珠外国语实验中学（江海校区）",
+      "score": 626,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "新塘",
+      "fullName": "广州市增城区新塘中学",
+      "score": 624,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学（荔湾校区）（中外合作办学项目）（中美AP课程班）",
+      "score": 624,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "禺山",
+      "fullName": "广州市禺山高级中学",
+      "score": 621,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "十七中",
+      "fullName": "广州市第十七中学",
+      "score": 616,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "北培高级中学",
+      "fullName": "广州市北培高级中学有限公司（公费班）",
+      "score": 611,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "西外",
+      "fullName": "广州市西关外国语学校",
+      "score": 610,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "41中",
+      "fullName": "广州市第四十一中学",
+      "score": 609,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "从化",
+      "fullName": "广州市从化区从化中学",
+      "score": 609,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "实验外语学校",
+      "fullName": "广州市实验外语学校",
+      "score": 609,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "增城一中",
+      "fullName": "广州市增城区第一中学",
+      "score": 608,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "彭加木",
+      "fullName": "广州彭加木纪念中学",
+      "score": 601,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "新华",
+      "fullName": "广州市花都区新华中学",
+      "score": 600,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "东涌",
+      "fullName": "广州市南沙东涌中学",
+      "score": 599,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "央美现代高级",
+      "fullName": "广州市央美现代高级中学有限公司（公费班）",
+      "score": 591,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "衡美高级中学",
+      "fullName": "广州市衡美高级中学有限公司（公费班）",
+      "score": 590,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "97中",
+      "fullName": "广州市第九十七中学（江南新苑校区）",
+      "score": 589,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "海珠中学",
+      "fullName": "广州市海珠中学（公费班）",
+      "score": 589,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "南海",
+      "fullName": "广州市南海中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "空港实验",
+      "fullName": "广州市白云区广州空港实验中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "洛溪新城",
+      "fullName": "广州市番禺区洛溪新城中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "大龙",
+      "fullName": "广州市番禺区大龙中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "二师番附",
+      "fullName": "广东第二师范学院番禺附属中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 4
+    },
+    {
+      "name": "圆玄",
+      "fullName": "广州市花都区圆玄中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "增城高级",
+      "fullName": "广州市增城区高级中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 2
+    },
+    {
+      "name": "荔城",
+      "fullName": "广州市增城区荔城中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 3
+    },
+    {
+      "name": "流溪",
+      "fullName": "广州市从化区流溪中学",
+      "score": 587,
+      "type": "公办",
+      "志愿号": 3
+    }
+  ],
+  "5": [
+    {
+      "name": "从化五中",
+      "fullName": "广州市从化区第五中学",
+      "score": 569,
+      "type": "公办",
+      "志愿号": 1
+    },
+    {
+      "name": "庆丰实验学校",
+      "fullName": "广州市庆丰实验学校",
+      "score": 548,
+      "type": "民办",
+      "志愿号": 3
+    }
+  ],
+  "6": [
+    {
+      "name": "广外",
+      "fullName": "广州外国语学校（中外合作办学项目）（IB-DP课程）",
+      "score": 542,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "执信",
+      "fullName": "广州市执信中学（二沙岛校区）（中外合作办学项目）（A-Level课程）",
+      "score": 533,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "黄广中学",
+      "fullName": "广州市黄广中学（中外合作办学项目）",
+      "score": 521,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "广雅",
+      "fullName": "广东广雅中学（荔湾校区）（中外合作办学项目）（A-Level课程）",
+      "score": 517,
+      "type": "民办",
+      "志愿号": 6
+    },
+    {
+      "name": "天省实验学校",
+      "fullName": "广州天省实验学校（中外合作办学项目）",
+      "score": 515,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学（白云校区）（中外合作办学项目）（中英A-Level课程班）",
+      "score": 510,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "华侨",
+      "fullName": "广东华侨中学（中外合作办学项目）",
+      "score": 508,
+      "type": "民办",
+      "志愿号": 3
+    }
+  ],
+  "7": [
+    {
+      "name": "执信",
+      "fullName": "广州市执信中学（二沙岛校区）（中外合作办学项目）（AP课程）",
+      "score": 506,
+      "type": "民办",
+      "志愿号": 4
+    },
+    {
+      "name": "广雅",
+      "fullName": "广东广雅中学（荔湾校区）（中外合作办学项目）（AP课程）",
+      "score": 497,
+      "type": "民办",
+      "志愿号": 2
+    },
+    {
+      "name": "实验外语学校",
+      "fullName": "广州市实验外语学校（中外合作办学项目）",
+      "score": 497,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "华美英语实验",
+      "fullName": "广州市华美英语实验学校（中外合作办学项目）",
+      "score": 493,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学（白云校区）（中外合作办学项目）（中英课程艺术设计班）",
+      "score": 490,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "华美英语实验",
+      "fullName": "广州市华美英语实验学校（港澳台）",
+      "score": 489,
+      "type": "民办",
+      "志愿号": 3
+    },
+    {
+      "name": "六中",
+      "fullName": "广州市第六中学（海珠校区）（中外合作办学项目）",
+      "score": 489,
+      "type": "民办",
+      "志愿号": 1
+    },
+    {
+      "name": "省实",
+      "fullName": "广东实验中学越秀学校（中外合作办学项目）",
+      "score": 488,
+      "type": "民办",
+      "志愿号": 4
+    },
+    {
+      "name": "培英",
+      "fullName": "广州市培英中学（鹤洞校区）（中外合作办学项目）",
+      "score": 488,
+      "type": "民办",
+      "志愿号": 6
+    },
+    {
+      "name": "华美英语实验",
+      "fullName": "广州市华美英语实验学校（普通高中）",
+      "score": 487,
+      "type": "民办",
+      "志愿号": 6
+    }
+  ]
+};
+
+        // 梯度配置
+        const gradientConfig = {
+            1: { name: "第一梯度", score: 707, color: "gradient-1", desc: "顶尖高中，冲刺名校！" },
+            2: { name: "第二梯度", score: 667, color: "gradient-2", desc: "优秀高中，实力强劲！" },
+            3: { name: "第三梯度", score: 627, color: "gradient-3", desc: "良好高中，稳步发展！" },
+            4: { name: "第四梯度", score: 587, color: "gradient-4", desc: "普通高中，继续努力！" },
+            5: { name: "第五梯度", score: 547, color: "gradient-5", desc: "基础高中，还有提升空间！" },
+            6: { name: "第六梯度", score: 507, color: "gradient-6", desc: "保底高中，争取更好成绩！" },
+            7: { name: "最低控制线", score: 487, color: "gradient-min", desc: "达到普高最低线，有机会上高中！" }
+        };
+
+        function calculateTotal() {
+            const subjects = ['chinese', 'math', 'english', 'physics', 'chemistry', 'history', 'politics', 'pe'];
+            const maxScores = {
+                chinese: 120, math: 120, english: 120, physics: 100, 
+                chemistry: 100, history: 90, politics: 90, pe: 70
+            };
+
+            let total = 0;
+            subjects.forEach(subject => {
+                let val = parseInt(document.getElementById(subject).value) || 0;
+                if (val > maxScores[subject]) {
+                    document.getElementById(subject).value = maxScores[subject];
+                    val = maxScores[subject];
+                }
+                if (val < 0) {
+                    document.getElementById(subject).value = 0;
+                    val = 0;
+                }
+                total += val;
+            });
+
+            document.getElementById('totalScore').textContent = total;
+            const percentage = Math.round((total / 810) * 100);
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+        }
+
+        function predictSchools() {
+            const total = parseInt(document.getElementById('totalScore').textContent);
+
+            if (total === 0) {
+                alert('请先输入你的预估分数！');
+                return;
+            }
+
+            // 确定梯度
+            let gradient = 0;
+            if (total >= 707) gradient = 1;
+            else if (total >= 667) gradient = 2;
+            else if (total >= 627) gradient = 3;
+            else if (total >= 587) gradient = 4;
+            else if (total >= 547) gradient = 5;
+            else if (total >= 507) gradient = 6;
+            else if (total >= 487) gradient = 7;
+
+            const resultSection = document.getElementById('resultSection');
+            const badge = document.getElementById('gradientBadge');
+            const title = document.getElementById('gradientTitle');
+            const desc = document.getElementById('gradientDesc');
+            const analysisText = document.getElementById('analysisText');
+            const schoolsGrid = document.getElementById('schoolsGrid');
+
+            resultSection.classList.add('active');
+
+            if (gradient === 0) {
+                badge.className = 'gradient-badge gradient-none';
+                badge.textContent = '未达最低控制线';
+                title.textContent = '你的分数暂未达到普高最低控制线';
+                desc.textContent = '别灰心，继续努力！建议关注中职学校或其他升学途径。';
+                analysisText.textContent = `你的预估总分为 ${total} 分，距离普通高中最低控制线（487分）还有 ${487 - total} 分的差距。建议加强基础知识的巩固，争取下次突破！`;
+                schoolsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">建议咨询中职学校或其他升学途径</div>';
+            } else {
+                const config = gradientConfig[gradient];
+                badge.className = 'gradient-badge ' + config.color;
+                badge.textContent = config.name;
+                title.textContent = `你的分数达到了${config.name}线！`;
+                desc.textContent = config.desc;
+
+                // 分析文本
+                let analysis = `你的预估总分为 ${total} 分，`;
+                if (total >= config.score + 20) {
+                    analysis += `超过${config.name}线 ${total - config.score} 分，处于该梯度中上游位置。`;
+                } else if (total >= config.score) {
+                    analysis += `刚好达到${config.name}线，处于该梯度边缘位置，建议稳中求进。`;
+                }
+
+                if (gradient > 1) {
+                    const prevConfig = gradientConfig[gradient - 1];
+                    analysis += ` 距离上一梯度（${prevConfig.name} ${prevConfig.score}分）还有 ${prevConfig.score - total} 分的提升空间。`;
+                }
+
+                analysis += `<br><br><strong>💡 填报建议：</strong>末位志愿号表示2025年该校录取到最后一名考生时的志愿序号，供您参考填报志愿顺序。`;
+                analysisText.innerHTML = analysis;
+
+                // 渲染学校列表
+                schoolsGrid.innerHTML = '';
+                const schools = schoolData[gradient] || [];
+
+                if (schools.length === 0) {
+                    schoolsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">该梯度暂无学校数据</div>';
+                } else {
+                    schools.forEach(school => {
+                        const card = document.createElement('div');
+                        card.className = `school-card ${school.type === '公办' ? 'public' : 'private'}`;
+
+                        if (total >= school.score) {
+                            card.classList.add('reachable');
+                        } else if (total >= school.score - 10) {
+                            card.classList.add('challenging');
+                        }
+
+                        card.innerHTML = `
+                            <span class="school-type-badge ${school.type === '公办' ? 'public' : 'private'}">${school.type}</span>
+                            <div class="school-name">${school.name}</div>
+                            <div class="school-score">${school.score}分</div>
+                            <div class="school-volunteer">末位志愿: ${school.志愿号}</div>
+                        `;
+
+                        card.onclick = () => {
+                            if (total >= school.score) {
+                                alert(`🎉 恭喜！你的分数可以冲刺 ${school.fullName}！\n\n2025年录取数据：\n• 分数线：${school.score}分\n• 末位志愿号：${school.志愿号}\n• 性质：${school.type}`);
+                            } else {
+                                alert(`💪 再加把劲！距离 ${school.fullName} 还差 ${school.score - total} 分\n\n2025年录取数据：\n• 分数线：${school.score}分\n• 末位志愿号：${school.志愿号}\n• 性质：${school.type}`);
+                            }
+                        };
+
+                        schoolsGrid.appendChild(card);
+                    });
+                }
+            }
+
+            // 滚动到结果区域
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+
+            // 如果分数很高，撒花庆祝
+            if (gradient <= 2) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        function shareResult() {
+            const total = document.getElementById('totalScore').textContent;
+            const gradient = document.getElementById('gradientBadge').textContent;
+            const text = `我在2026中考填报志愿参考（黄老师内测版）中预估了 ${total} 分，达到了${gradient}！快来测测你能上哪所高中吧！`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: '2026中考填报志愿参考',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                alert('已复制分享内容：' + text);
+            }
+        }
+    </script>
+</body>
+</html>
